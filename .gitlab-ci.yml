@@ -1,3 +1,5 @@
+image: mcr.microsoft.com/azure-cli:2.61.0  # Use Azure CLI image
+
 stages:
   - build
   - deploy
@@ -16,8 +18,8 @@ before_script:
 build:
   stage: build
   script:
+    - az acr login --name $ACR_NAME
     - docker build -t $ACR_NAME.azurecr.io/$IMAGE_NAME:$CI_COMMIT_SHA .
-    - echo $ACR_PASSWORD | docker login $ACR_NAME.azurecr.io -u $ACR_USERNAME --password-stdin
     - docker push $ACR_NAME.azurecr.io/$IMAGE_NAME:$CI_COMMIT_SHA
   only:
     - main
