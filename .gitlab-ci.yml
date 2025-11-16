@@ -32,7 +32,9 @@ build_and_push:
 # ----------------------------
 deploy:
   stage: deploy
-  image: mcr.microsoft.com/azure-cli
+  image: bitnami/kubectl:1.32.9   # ← change this line
+  before_script:
+    - curl -sL https://aka.ms/InstallAzureCLIDeb | bash  # install az CLI
   script:
     - echo "Logging in to Azure with Service Principal..."
     - az login --service-principal --username $AZURE_CLIENT_ID --password $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT_ID
@@ -44,3 +46,4 @@ deploy:
     - kubectl get service nodes-aks-app-service
   only:
     - main
+
