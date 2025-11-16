@@ -141,7 +141,7 @@ kubectl get service
 ---
 
 ## Kubernetes Deployment
-The (`k8s/`)folder contains:
+The (`k8s/`) folder contains:
 - (`deployment.yaml`) – Defines the Node.js deployment with replicas, container image, and ports
 - (`service.yaml`) – Exposes the deployment as a LoadBalancer service
 Example (`deployment.yaml`) snippet:
@@ -179,6 +179,7 @@ Check Service
 kubectl get service nodes-aks-app-service
 ```
 Access Application
+
 Use the external IP provided by:
 ```bash
 kubectl get service
