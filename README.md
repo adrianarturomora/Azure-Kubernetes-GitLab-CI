@@ -41,14 +41,16 @@ This project is a practical example of modern DevOps practices with cloud-native
 
 ## Architecture
 
-### GitLab CI/CD
+### GitLab CI/CD Pipeline:
 ```bash
-|
-|-- Build Stage --> Docker Image
-| pushed to ACR
-|
-|-- Deploy Stage --> Kubernetes
-Deployment to AKS
+Build Stage
+  └─> Docker Image
+        └─> Push to Azure Container Registry (ACR)
+
+Deploy Stage
+  └─> Kubernetes
+        └─> Deployment to Azure Kubernetes Service (AKS)
+
 ```
 
 ### Pipeline flow:  
