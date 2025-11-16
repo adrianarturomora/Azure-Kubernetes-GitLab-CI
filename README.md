@@ -121,17 +121,17 @@ Note: Mask secrets like (`AZURE_CLIENT_SECRET`) to prevent exposure in CI/CD log
 ## Pipeline Workflow
 The GitLab CI/CD pipeline includes three stages:
 
-1. Build
+**1. Build**
 - Builds the Node.js Docker image.
 - Tags the image with commit SHA.
 - Pushes the image to ACR.
 
-2. Deploy
+**2. Deploy**
 - Logs into Azure using Service Principal.
 - Configures Kubernetes credentials for AKS.
 - Applies Kubernetes manifests from the k8s/ folder.
 
-3. Validation
+**3. Validation**
 - Verifies deployment and service using:
 ```bash
 kubectl get pods
