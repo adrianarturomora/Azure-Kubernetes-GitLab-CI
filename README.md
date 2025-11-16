@@ -73,6 +73,7 @@ Pipeline flow:
 ```bash
 git clone <YOUR_REPO_URL>
 cd azure-kubernetes-gitlab-ci
+'''
 
 ### Azure Setup
 Create Resource Group
