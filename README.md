@@ -67,20 +67,20 @@ Pipeline flow:
 - Node.js application (`nodes-aks-app`)  
 
 ### Clone the Repository
-
+```bash
 git clone <YOUR_REPO_URL>
 cd azure-kubernetes-gitlab-ci
-'''
+```
 
 ### Azure Setup
 Create Resource Group
-
+```bash
 az group create --name myResourceGroup --location eastus
-
+```
 Create Azure Container Registry
-
+```bash
 az acr create --resource-group myResourceGroup --name aksgitlabregistry --sku Basic
-
+```
 Create AKS Cluster
 ```bash
 az aks create \
@@ -108,22 +108,22 @@ Set the following CI/CD variables in GitLab:
 | K8S_CLUSTER_NAME      | Name of AKS cluster (e.g., gitlabAksCluster)          | ❌       | ❌       |
 | K8S_RESOURCE_GROUP    | AKS resource group (e.g., myResourceGroup)            | ❌       | ❌       |
 
-Note: Mask secrets like AZURE_CLIENT_SECRET to prevent exposure in CI/CD logs.
+Note: Mask secrets like (`AZURE_CLIENT_SECRET`) to prevent exposure in CI/CD logs.
 
 Pipeline Workflow
 The GitLab CI/CD pipeline includes three stages:
 
-Build
+1. Build
 Builds the Node.js Docker image.
 Tags the image with commit SHA.
 Pushes the image to ACR.
 
-Deploy
+2. Deploy
 Logs into Azure using Service Principal.
 Configures Kubernetes credentials for AKS.
 Applies Kubernetes manifests from the k8s/ folder.
 
-Validation
+3. Validation
 Verifies deployment and service using:
 ```bash
 kubectl get pods
@@ -134,7 +134,7 @@ The k8s/ folder contains:
 deployment.yaml – Defines the Node.js deployment with replicas, container image, and ports
 service.yaml – Exposes the deployment as a LoadBalancer service
 Example deployment.yaml snippet:
-
+```bash
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -154,22 +154,22 @@ spec:
         image: aksgitlabregistry.azurecr.io/nodes-aks-app:latest
         ports:
         - containerPort: 3000
-
+```
 ### Validation & Access
 Check Pods
-
+```bash
 kubectl get pods
-
+```
 Check Service
-
+```bash
 kubectl get service nodes-aks-app-service
-
+```
 Access Application
 Use the external IP provided by:
-
+```bash
 kubectl get service
-
-Example: http://<EXTERNAL-IP>:80
+```
+Example: (`http://<EXTERNAL-IP>:80`) 
 
 ### Project Outcome
 - Fully automated CI/CD pipeline for a Node.js application
@@ -183,11 +183,3 @@ Example: http://<EXTERNAL-IP>:80
 - Add unit tests and linting in the pipeline
 - Add auto-scaling for AKS deployment
 - Integrate monitoring and logging with Prometheus & Grafana
-
-
-
-Show your appreciation to those who have contributed to the proj## License
-For open source projects, say how it is 
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
