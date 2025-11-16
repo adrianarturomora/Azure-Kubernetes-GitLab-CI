@@ -88,12 +88,12 @@ az aks create \
   --name gitlabAksCluster \
   --node-count 1 \
   --generate-ssh-keys
-
+```
 Get AKS Credentials
-
+```bash
 az aks get-credentials --resource-group myResourceGroup --name gitlabAksCluster
 kubectl get nodes
-
+```
 ### GitLab CI/CD Variables
 Set the following CI/CD variables in GitLab:
 
@@ -125,10 +125,10 @@ Applies Kubernetes manifests from the k8s/ folder.
 
 Validation
 Verifies deployment and service using:
-
+```bash
 kubectl get pods
 kubectl get service
-
+```
 ### Kubernetes Deployment
 The k8s/ folder contains:
 deployment.yaml – Defines the Node.js deployment with replicas, container image, and ports
