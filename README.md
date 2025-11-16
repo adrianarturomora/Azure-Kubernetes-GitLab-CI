@@ -144,8 +144,9 @@ kubectl get service
 
 ## Kubernetes Deployment
 The (`k8s/`) folder contains:
-- (`deployment.yaml`) – Defines the Node.js deployment with replicas, container image, and ports
-- (`service.yaml`) – Exposes the deployment as a LoadBalancer service
+- (`deployment.yaml`) – Defines the Node.js deployment with replicas, container image, and ports.
+- (`service.yaml`) – Exposes the deployment as a LoadBalancer service.
+
 Example (`deployment.yaml`) snippet:
 ```bash
 apiVersion: apps/v1
