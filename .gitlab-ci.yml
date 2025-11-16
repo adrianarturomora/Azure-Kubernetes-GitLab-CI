@@ -5,40 +5,56 @@ stages:
 
 variables:
   IMAGE_NAME: "nodes-aks-app"
-  ACR_LOGIN_SERVER: "aksgitlabregistry.azurecr.io"
+  ACR_LOGIN_SERVER: "aksgitlabregistry.azurecr.io"   # <-- your ACR login server
+  K8S_RESOURCE_GROUP: "gitlab-aks-demo"             # <-- your resource group
+  K8S_CLUSTER_NAME: "gitlabAksCluster"             # <-- your AKS cluster
 
+# ----------------------------
+# Build Docker image
+# ----------------------------
 build:
   stage: build
   image: docker:latest
   services:
     - docker:dind
   script:
+    - echo "Building Docker image..."
     - docker build -t $ACR_LOGIN_SERVER/$IMAGE_NAME:$CI_COMMIT_SHA .
+    - docker tag $ACR_LOGIN_SERVER/$IMAGE_NAME:$CI_COMMIT_SHA $ACR_LOGIN_SERVER/$IMAGE_NAME:latest
+    - docker images
   only:
     - main
 
+# ----------------------------
+# Push Docker image to ACR
+# ----------------------------
 push:
   stage: push
   image: docker:latest
   services:
     - docker:dind
   script:
-    - echo "ACR_LOGIN_SERVER='$ACR_LOGIN_SERVER'"
+    - echo "Logging in to Azure Container Registry..."
     - echo $AZURE_CLIENT_SECRET | docker login $ACR_LOGIN_SERVER --username $AZURE_CLIENT_ID --password-stdin
     - docker push $ACR_LOGIN_SERVER/$IMAGE_NAME:$CI_COMMIT_SHA
+    - docker push $ACR_LOGIN_SERVER/$IMAGE_NAME:latest
   only:
     - main
 
+# ----------------------------
+# Deploy to AKS
+# ----------------------------
 deploy:
   stage: deploy
   image: mcr.microsoft.com/azure-cli
   script:
-    - az login --service-principal \
-        --username $AZURE_CLIENT_ID \
-        --password $AZURE_CLIENT_SECRET \
-        --tenant $AZURE_TENANT_ID
+    - echo "Logging in to Azure with Service Principal..."
+    - az login --service-principal --username $AZURE_CLIENT_ID --password $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT_ID
     - az account set --subscription $AZURE_SUBSCRIPTION_ID
-    - az aks get-credentials --resource-group gitlab-aks-demo --name gitlabAksCluster --overwrite-existing
+    - az aks get-credentials --resource-group $K8S_RESOURCE_GROUP --name $K8S_CLUSTER_NAME --overwrite-existing
+    - echo "Deploying to AKS..."
     - kubectl set image deployment/nodes-aks-app nodes-aks-app=$ACR_LOGIN_SERVER/$IMAGE_NAME:$CI_COMMIT_SHA || kubectl apply -f k8s/
+    - kubectl get pods
+    - kubectl get service nodes-aks-app-service
   only:
     - main
