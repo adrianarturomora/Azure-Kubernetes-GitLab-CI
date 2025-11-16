@@ -14,9 +14,6 @@
 - [Validation & Access](#validation--access)
 - [Project Outcome](#project-outcome)
 - [Future Improvements](#future-improvements)
-- [Authors and Acknowledgment](#authors-and-acknowledgment)
-- [License](#license)
-- [Project Status](#project-status)
 
 ---
 
@@ -70,22 +67,22 @@ Pipeline flow:
 - Node.js application (`nodes-aks-app`)  
 
 ### Clone the Repository
-```bash
+
 git clone <YOUR_REPO_URL>
 cd azure-kubernetes-gitlab-ci
 '''
 
 ### Azure Setup
 Create Resource Group
-```bash
+
 az group create --name myResourceGroup --location eastus
 
 Create Azure Container Registry
-```bash
+
 az acr create --resource-group myResourceGroup --name aksgitlabregistry --sku Basic
 
 Create AKS Cluster
-```bash
+
 az aks create \
   --resource-group myResourceGroup \
   --name gitlabAksCluster \
@@ -93,13 +90,13 @@ az aks create \
   --generate-ssh-keys
 
 Get AKS Credentials
-```bash
+
 az aks get-credentials --resource-group myResourceGroup --name gitlabAksCluster
 kubectl get nodes
 
 ### GitLab CI/CD Variables
 Set the following CI/CD variables in GitLab:
-```bash
+
 | Variable              | Description                                           | Masked? | Hidden? |
 | --------------------- | ----------------------------------------------------- | ------- | ------- |
 | AZURE_CLIENT_ID       | Azure Service Principal App ID                        | ✅       | ❌       |
@@ -132,7 +129,7 @@ Verifies deployment and service using:
 kubectl get pods
 kubectl get service
 
-Kubernetes Deployment
+### Kubernetes Deployment
 The k8s/ folder contains:
 deployment.yaml – Defines the Node.js deployment with replicas, container image, and ports
 service.yaml – Exposes the deployment as a LoadBalancer service
@@ -158,7 +155,7 @@ spec:
         ports:
         - containerPort: 3000
 
-Validation & Access
+### Validation & Access
 Check Pods
 
 kubectl get pods
@@ -174,18 +171,18 @@ kubectl get service
 
 Example: http://<EXTERNAL-IP>:80
 
-Project Outcome
-Fully automated CI/CD pipeline for a Node.js application
-Containerized application deployed in Azure Kubernetes Service
-Demonstrates ability to integrate GitLab, Docker, Azure, and Kubernetes
-Resume-ready example of cloud-native DevOps workflow
+### Project Outcome
+- Fully automated CI/CD pipeline for a Node.js application
+- Containerized application deployed in Azure Kubernetes Service
+- Demonstrates ability to integrate GitLab, Docker, Azure, and Kubernetes
+- Resume-ready example of cloud-native DevOps workflow
 
-Future Improvements
-Add Helm charts for more flexible deployments
-Implement rolling updates and canary deployments
-Add unit tests and linting in the pipeline
-Add auto-scaling for AKS deployment
-Integrate monitoring and logging with Prometheus & Grafana
+### Future Improvements
+- Add Helm charts for more flexible deployments
+- Implement rolling updates and canary deployments
+- Add unit tests and linting in the pipeline
+- Add auto-scaling for AKS deployment
+- Integrate monitoring and logging with Prometheus & Grafana
 
 
 
