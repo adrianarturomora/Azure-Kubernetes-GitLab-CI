@@ -1,8 +1,11 @@
-const express = require("express");
+const express = require('express');
 const app = express();
+const port = 3000;
 
-app.get("/", (req, res) => {
-  res.send("Hello from AKS + GitLab CI/CD!");
+app.get('/', (req, res) => {
+  res.send('Hello from AKS via GitLab CI/CD!');
 });
 
-app.listen(8080, () => console.log("App running on port 8080"));
+app.listen(port, () => {
+  console.log(`App listening on port ${port}`);
+});

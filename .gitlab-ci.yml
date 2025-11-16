@@ -1,19 +1,18 @@
 stages:
-  - build
-  - push
+  - build_and_push
   - deploy
 
 variables:
   IMAGE_NAME: "nodes-aks-app"
-  ACR_LOGIN_SERVER: "aksgitlabregistry.azurecr.io"   # <-- your ACR login server
-  K8S_RESOURCE_GROUP: "gitlab-aks-demo"             # <-- your resource group
-  K8S_CLUSTER_NAME: "gitlabAksCluster"             # <-- your AKS cluster
+  ACR_LOGIN_SERVER: "aksgitlabregistry.azurecr.io"   # <-- your ACR
+  K8S_RESOURCE_GROUP: "gitlab-aks-demo"
+  K8S_CLUSTER_NAME: "gitlabAksCluster"
 
 # ----------------------------
-# Build Docker image
+# Build Docker image and push
 # ----------------------------
-build:
-  stage: build
+build_and_push:
+  stage: build_and_push
   image: docker:latest
   services:
     - docker:dind
@@ -21,19 +20,6 @@ build:
     - echo "Building Docker image..."
     - docker build -t $ACR_LOGIN_SERVER/$IMAGE_NAME:$CI_COMMIT_SHA .
     - docker tag $ACR_LOGIN_SERVER/$IMAGE_NAME:$CI_COMMIT_SHA $ACR_LOGIN_SERVER/$IMAGE_NAME:latest
-    - docker images
-  only:
-    - main
-
-# ----------------------------
-# Push Docker image to ACR
-# ----------------------------
-push:
-  stage: push
-  image: docker:latest
-  services:
-    - docker:dind
-  script:
     - echo "Logging in to Azure Container Registry..."
     - echo $AZURE_CLIENT_SECRET | docker login $ACR_LOGIN_SERVER --username $AZURE_CLIENT_ID --password-stdin
     - docker push $ACR_LOGIN_SERVER/$IMAGE_NAME:$CI_COMMIT_SHA

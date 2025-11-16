@@ -1,12 +1,12 @@
 {
-    "name": "nodejs-aks-demo",
-    "version": "1.0.0",
-    "main": "app.js",
-    "scripts": {
-      "start": "node app.js"
-    },
-    "dependencies": {
-      "express": "^4.18.2"
-    }
+  "name": "nodes-aks-app",
+  "version": "1.0.0",
+  "description": "Node.js app for AKS + GitLab CI demo",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
   }
-  
+}
