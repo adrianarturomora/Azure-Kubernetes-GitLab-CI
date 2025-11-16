@@ -82,7 +82,7 @@ Create Azure Container Registry
 az acr create --resource-group myResourceGroup --name aksgitlabregistry --sku Basic
 
 Create AKS Cluster
-
+```bash
 az aks create \
   --resource-group myResourceGroup \
   --name gitlabAksCluster \
