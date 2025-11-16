@@ -18,7 +18,9 @@
 ---
 
 ## Project Overview
-This project demonstrates a complete end-to-end CI/CD pipeline for a Node.js application using GitLab CI/CD, deploying into Azure Kubernetes Service (AKS) with Azure Container Registry (ACR). The pipeline automatically:  
+This project demonstrates a complete end-to-end CI/CD pipeline for a Node.js application using GitLab CI/CD, deploying into Azure Kubernetes Service (AKS) with Azure Container Registry (ACR). 
+
+The pipeline automatically:  
 
 - Builds a Docker image of the Node.js app.  
 - Pushes the image to Azure Container Registry.  
