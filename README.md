@@ -74,17 +74,17 @@ Pipeline flow:
 git clone <YOUR_REPO_URL>
 cd azure-kubernetes-gitlab-ci
 
-Azure Setup
+### Azure Setup
 Create Resource Group
-
+```bash
 az group create --name myResourceGroup --location eastus
 
 Create Azure Container Registry
-
+```bash
 az acr create --resource-group myResourceGroup --name aksgitlabregistry --sku Basic
 
 Create AKS Cluster
-
+```bash
 az aks create \
   --resource-group myResourceGroup \
   --name gitlabAksCluster \
@@ -92,13 +92,13 @@ az aks create \
   --generate-ssh-keys
 
 Get AKS Credentials
-
+```bash
 az aks get-credentials --resource-group myResourceGroup --name gitlabAksCluster
 kubectl get nodes
 
-GitLab CI/CD Variables
+### GitLab CI/CD Variables
 Set the following CI/CD variables in GitLab:
-
+```bash
 | Variable              | Description                                           | Masked? | Hidden? |
 | --------------------- | ----------------------------------------------------- | ------- | ------- |
 | AZURE_CLIENT_ID       | Azure Service Principal App ID                        | ✅       | ❌       |
