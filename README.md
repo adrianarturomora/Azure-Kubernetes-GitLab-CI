@@ -59,7 +59,7 @@ Deploy Stage
 1. GitLab Pipeline triggers on push to `main` branch.  
 2. Docker image is built and tagged using the commit SHA.  
 3. Image is pushed to Azure Container Registry.  
-4. AKS Cluster applies Kubernetes manifests from the repository (`k8s/`) to deploy or update the app.  
+4. AKS Cluster applies Kubernetes manifests from the repository `k8s/` to deploy or update the app.  
 
 ---
 
@@ -69,7 +69,7 @@ Deploy Stage
 - GitLab account with a project created  
 - Azure subscription with permission to create ACR and AKS resources  
 - Docker installed locally (optional, for local testing)  
-- Node.js application (`nodes-aks-app`)  
+- Node.js application `nodes-aks-app`  
 
 ### Clone the Repository
 ```bash
@@ -116,7 +116,7 @@ Set the following CI/CD variables in GitLab:
 | K8S_CLUSTER_NAME      | Name of AKS cluster (e.g., gitlabAksCluster)          | ❌       | ❌       |
 | K8S_RESOURCE_GROUP    | AKS resource group (e.g., myResourceGroup)            | ❌       | ❌       |
 
-Note: Mask secrets like (`AZURE_CLIENT_SECRET`) to prevent exposure in CI/CD logs.
+Note: Mask secrets like `AZURE_CLIENT_SECRET` to prevent exposure in CI/CD logs.
 
 ---
 
@@ -143,11 +143,11 @@ kubectl get service
 ---
 
 ## Kubernetes Deployment
-The (`k8s/`) folder contains:
-- (`deployment.yaml`) – Defines the Node.js deployment with replicas, container image, and ports.
-- (`service.yaml`) – Exposes the deployment as a LoadBalancer service.
+The `k8s/` folder contains:
+- `deployment.yaml` – Defines the Node.js deployment with replicas, container image, and ports.
+- `service.yaml` – Exposes the deployment as a LoadBalancer service.
 
-Example (`deployment.yaml`) snippet:
+Example `deployment.yaml` snippet:
 ```bash
 apiVersion: apps/v1
 kind: Deployment
@@ -187,7 +187,7 @@ Use the external IP provided by:
 ```bash
 kubectl get service
 ```
-Example: (`http://<EXTERNAL-IP>:80`)
+Example: `http://<EXTERNAL-IP>:80`
 
 ---
 
