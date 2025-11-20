@@ -49,5 +49,3 @@ deploy:
     - kubectl get service nodes-aks-app-service
   only:
     - main
-
-
